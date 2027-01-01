@@ -1,4 +1,4 @@
-<#
+﻿<#
   生成 CustomSkinLoader 的 CustomSkinAPI 目录结构
 
   输入（手工维护）：
@@ -18,10 +18,12 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = (Split-Path $PSScriptRoot -Parent)
+    [string]$RepoRoot = ''
 )
 
 $ErrorActionPreference = 'Stop'
+# 5.1 里 param 默认值拿不到 $PSScriptRoot，统一在函数体外解析
+if ([string]::IsNullOrWhiteSpace($RepoRoot)) { $RepoRoot = Split-Path -Parent $PSScriptRoot }
 
 $skinsDir = Join-Path $RepoRoot 'skins'
 $texDir   = Join-Path $RepoRoot 'textures'
