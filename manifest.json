@@ -1,7 +1,7 @@
 {
   "note": "root 必须带结尾斜杠；profile = root + 名字 + .json，材质 = root + textures/ + 哈希",
   "count": 1,
-  "generated": "2027-01-01T11:21:07Z",
+  "generated": "2027-01-01T11:24:47Z",
   "players": [
     {
       "name": "RERE",
