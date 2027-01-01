@@ -1,0 +1,13 @@
+{
+  "note": "root 必须带结尾斜杠；profile = root + 名字 + .json，材质 = root + textures/ + 哈希",
+  "count": 1,
+  "generated": "2027-01-01T11:21:07Z",
+  "players": [
+    {
+      "name": "RERE",
+      "model": "slim",
+      "sha256": "4f7c0f44fcd8448a0ffafa55c2678bc2bbc3c18684c13413419e4614263d9fc1",
+      "bytes": 2741
+    }
+  ]
+}
