@@ -1,4 +1,4 @@
-﻿<#
+<#
   生成 CustomSkinLoader 的 CustomSkinAPI 目录结构
 
   输入（手工维护）：
@@ -6,7 +6,7 @@
     skins/<玩家名>/model.txt    default（粗臂）或 slim（细臂），缺省为 default
 
   输出（自动生成，不要手改）：
-    textures/<sha256>           文件名就是内容哈希，不带扩展名
+    csl/textures/<sha256>.png  文件名就是内容哈希，与 profile 同处一个 root 下
     csl/<玩家名>.json           CSL 实际拉取的 profile
     manifest.json               仅供人看的清单
 
@@ -26,18 +26,20 @@ $ErrorActionPreference = 'Stop'
 if ([string]::IsNullOrWhiteSpace($RepoRoot)) { $RepoRoot = Split-Path -Parent $PSScriptRoot }
 
 $skinsDir = Join-Path $RepoRoot 'skins'
-$texDir   = Join-Path $RepoRoot 'textures'
 $cslDir   = Join-Path $RepoRoot 'csl'
+$texDir   = Join-Path $cslDir  'textures'
+$legacyTexDir = Join-Path $RepoRoot 'textures'
 
 if (-not (Test-Path -LiteralPath $skinsDir)) {
     throw "找不到 skins 目录：$skinsDir"
 }
 
 # 重建输出目录，避免旧哈希残留
-foreach ($d in @($texDir, $cslDir)) {
+foreach ($d in @($cslDir, $texDir, $legacyTexDir)) {
     if (Test-Path -LiteralPath $d) { Remove-Item -LiteralPath $d -Recurse -Force }
-    New-Item -ItemType Directory -Path $d -Force | Out-Null
 }
+New-Item -ItemType Directory -Path $cslDir -Force | Out-Null
+New-Item -ItemType Directory -Path $texDir -Force | Out-Null
 
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 $manifest  = @()
