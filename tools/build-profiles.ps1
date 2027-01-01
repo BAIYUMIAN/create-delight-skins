@@ -74,13 +74,16 @@ foreach ($p in $players) {
     }
 
     # 哈希 + 落盘材质
+    # 文件名带 .png 后缀：CSL 只是把 JSON 里的字符串拼到 textures/ 后面，
+    # 带扩展名不影响解析，但能避开 CDN 对无扩展名路径的偶发 404
     $hash = (Get-FileHash -LiteralPath $png -Algorithm SHA256).Hash.ToLower()
-    Copy-Item -LiteralPath $png -Destination (Join-Path $texDir $hash) -Force
+    $texName = "$hash.png"
+    Copy-Item -LiteralPath $png -Destination (Join-Path $texDir $texName) -Force
 
     # profile
     $profile = [ordered]@{
         username = $name
-        skins    = [ordered]@{ $model = $hash }
+        skins    = [ordered]@{ $model = $texName }
     }
     $json = $profile | ConvertTo-Json -Depth 5
     [System.IO.File]::WriteAllText((Join-Path $cslDir "$name.json"), $json + "`n", $utf8NoBom)
@@ -89,10 +92,11 @@ foreach ($p in $players) {
         name   = $name
         model  = $model
         sha256 = $hash
+        file   = $texName
         bytes  = $bytes.Length
     }
 
-    Write-Host ("  {0,-14} {1,-8} {2}" -f $name, $model, $hash)
+    Write-Host ("  {0,-14} {1,-8} {2}" -f $name, $model, $texName)
 }
 
 # 清单
