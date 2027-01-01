@@ -1,21 +1,21 @@
 {
-    "note":  "root 必须带结尾斜杠；profile = root + 名字 + .json，材质 = root + textures/ + 哈希",
-    "count":  2,
-    "generated":  "2027-01-01T13:18:42Z",
-    "players":  [
-                    {
-                        "name":  "MuMuDongYu",
-                        "model":  "default",
-                        "sha256":  "9b31ae68ad9a8cffd4b0a9808962a8e32affebfe4060ce0ee635fc15995e132a",
-                        "file":  "9b31ae68ad9a8cffd4b0a9808962a8e32affebfe4060ce0ee635fc15995e132a.png",
-                        "bytes":  1285
-                    },
-                    {
-                        "name":  "RERE",
-                        "model":  "slim",
-                        "sha256":  "4f7c0f44fcd8448a0ffafa55c2678bc2bbc3c18684c13413419e4614263d9fc1",
-                        "file":  "4f7c0f44fcd8448a0ffafa55c2678bc2bbc3c18684c13413419e4614263d9fc1.png",
-                        "bytes":  2741
-                    }
-                ]
+  "note": "root 必须带结尾斜杠；profile = root + 名字 + .json，材质 = root + textures/ + 哈希",
+  "count": 2,
+  "generated": "2027-01-01T13:19:09Z",
+  "players": [
+    {
+      "name": "MuMuDongYu",
+      "model": "default",
+      "sha256": "9b31ae68ad9a8cffd4b0a9808962a8e32affebfe4060ce0ee635fc15995e132a",
+      "file": "9b31ae68ad9a8cffd4b0a9808962a8e32affebfe4060ce0ee635fc15995e132a.png",
+      "bytes": 1285
+    },
+    {
+      "name": "RERE",
+      "model": "slim",
+      "sha256": "4f7c0f44fcd8448a0ffafa55c2678bc2bbc3c18684c13413419e4614263d9fc1",
+      "file": "4f7c0f44fcd8448a0ffafa55c2678bc2bbc3c18684c13413419e4614263d9fc1.png",
+      "bytes": 2741
+    }
+  ]
 }
